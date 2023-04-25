@@ -1,1 +1,1 @@
-Welcome to the tosan-httpclient-spring-boot-starter wiki!
+[Migration Guide](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/wiki/Migration-Guides)
