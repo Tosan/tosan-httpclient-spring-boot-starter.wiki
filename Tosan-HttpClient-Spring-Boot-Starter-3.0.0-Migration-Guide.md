@@ -15,8 +15,42 @@ Once you have reviewed the state of your project and its dependencies, upgrade t
 Spring Boot 2.7 [introduced](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.7-Release-Notes#changes-to-auto-configuration) a new META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports file for registering auto-configurations.
 So you must replace spring.factories with org.springframework.boot.autoconfigure.AutoConfiguration.imports in where generate your server api sdk.
 
-### [AbstractFeignConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-starter/src/main/java/com/tosan/client/http/starter/configuration/AbstractFeignConfiguration.java) class
+### AbstractFeignConfiguration class
+In order to generate the client api in previous versions, there was an abstract class called [AbstractFeignConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-starter/src/main/java/com/tosan/client/http/starter/configuration/AbstractFeignConfiguration.java), which had to be defined for the configuration of the required beans.
+In the new version, there are changes in some of some methods of this class as follows:
+> The return type of the apacheHttpClientFactory(..) method has been replaced with the ConfigurableApacheHttpClientFactory, previously this method returned the ApacheHttpClientFactory type.
 
-The return type of the apacheHttpClientFactory(..) method has been replaced with the ConfigurableApacheHttpClientFactory, previously this method returned the ApacheHttpClientFactory type.
+```
+public ApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder,
+                                                           ApacheHttpClientConnectionManagerFactory clientConnectionManagerFactory,
+                                                           HttpClientProperties customServerClientConfig) {
+        return new ConfigurableApacheHttpClientFactory(builder, clientConnectionManagerFactory, customServerClientConfig);
+    }
+```
+Replaced with:
+```
+public ConfigurableApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder,
+                                                           PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder,
+                                                           HttpClientProperties customServerClientConfig) {
+        return new ConfigurableApacheHttpClientFactory(builder, connectionManagerBuilder, customServerClientConfig);
+    }
+```
 
-The connectionManagerFactory(..) method has been replaced with connectionManagerBuilder(..) and The return type of this method is PoolingHttpClientConnectionManagerBuilder, previous method returned the ApacheHttpClientConnectionManagerFactory type.
+> The connectionManagerFactory() method has been replaced with connectionManagerBuilder() and The return type of this method is PoolingHttpClientConnectionManagerBuilder, previous method returned the ApacheHttpClientConnectionManagerFactory type.
+
+```
+public ApacheHttpClientConnectionManagerFactory connectionManagerFactory() {
+        return new DefaultApacheHttpClientConnectionManagerFactory();
+    }
+```
+Replaced with:
+```
+public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
+        return PoolingHttpClientConnectionManagerBuilder.create();
+    }
+```
+
+> Therefore, the corresponding inputs in methods apacheHttpClientFactory(..) and httpClient(..) and clientHttpRequestFactory(..) are also changed.
+
+### [AbstractHttpClientConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-resttemplate-starter/src/main/java/com/tosan/client/http/resttemplate/starter/configuration/AbstractHttpClientConfiguration.java) class
+
