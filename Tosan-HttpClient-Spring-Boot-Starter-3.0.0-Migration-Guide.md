@@ -27,7 +27,7 @@ public ApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder
         return new ConfigurableApacheHttpClientFactory(builder, clientConnectionManagerFactory, customServerClientConfig);
     }
 ```
-Replaced with:
+Has been replaced with:
 ```
 public ConfigurableApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder,
                                                            PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder,
@@ -43,7 +43,7 @@ public ApacheHttpClientConnectionManagerFactory connectionManagerFactory() {
         return new DefaultApacheHttpClientConnectionManagerFactory();
     }
 ```
-Replaced with:
+Has been replaced with:
 ```
 public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
         return PoolingHttpClientConnectionManagerBuilder.create();
@@ -53,4 +53,6 @@ public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
 > Therefore, the corresponding inputs in methods apacheHttpClientFactory(..) and httpClient(..) and clientHttpRequestFactory(..) are also changed.
 
 ### [AbstractHttpClientConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-resttemplate-starter/src/main/java/com/tosan/client/http/resttemplate/starter/configuration/AbstractHttpClientConfiguration.java) class
+In order to produce a rest client on the restTemplate platform in previous versions, there was an abstract class called AbstractHttpClientConfiguration, which had to be defined for the configuration of the required beans.
+The changes made in class AbstractFeignConfiguration have also been made in this class.
 
