@@ -5,3 +5,4 @@ Tosan Http Client Spring Boot Starter 2.x and 3.x are the actively maintained ve
 
 ## Release Notes
 See the following release notes for upgrade instructions and new and noteworthy features:
+### [3.0.0](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/wiki/Tosan-HttpClient-Spring-Boot-Starter-3.0.0-Release-Note)
