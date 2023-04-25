@@ -16,7 +16,7 @@ Spring Boot 2.7 [introduced](https://github.com/spring-projects/spring-boot/wiki
 So you must replace spring.factories with org.springframework.boot.autoconfigure.AutoConfiguration.imports in where generate your server api sdk.
 > Therefore, when you use this library to build a client api, in order to enable auto-configuration related to your client, you should use the org.springframework.boot.autoconfigure.AutoConfiguration.imports file instead of the spring.factories file and fill it according to the provided release notes.
 
-For example, you can refer to the following file which is placed as an example in the sample project:
+&nbsp;&nbsp;&nbsp; For example, you can refer to the following file which is placed as an example in the sample project:
 [org.springframework.boot.autoconfigure.AutoConfiguration.imports](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-sample/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports)
 
 <a name="abstract_feign_configuration">
@@ -34,7 +34,7 @@ public ApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder
         return new ConfigurableApacheHttpClientFactory(builder, clientConnectionManagerFactory, customServerClientConfig);
     }
 ```
-Has been replaced with:
+&nbsp;&nbsp;&nbsp; Has been replaced with:
 ```
 public ConfigurableApacheHttpClientFactory apacheHttpClientFactory(HttpClientBuilder builder,
                                                            PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder,
@@ -50,7 +50,7 @@ public ApacheHttpClientConnectionManagerFactory connectionManagerFactory() {
         return new DefaultApacheHttpClientConnectionManagerFactory();
     }
 ```
-Has been replaced with:
+&nbsp;&nbsp;&nbsp; Has been replaced with:
 ```
 public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
         return PoolingHttpClientConnectionManagerBuilder.create();
@@ -63,5 +63,5 @@ public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
 In order to produce a rest client on the restTemplate platform in previous versions, there was an abstract class called [AbstractHttpClientConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-resttemplate-starter/src/main/java/com/tosan/client/http/resttemplate/starter/configuration/AbstractHttpClientConfiguration.java), which had to be defined for the configuration of the required beans.
 The changes made in [AbstractFeignConfiguration](#abstract_feign_configuration) class have also been made in this class.
 
-**_NOTE:_**
+**_NOTE:_**<br>
 Also, for more help, you can see [CustomServerFeignConfig](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/server/api/config/feign/CustomServerFeignConfig.java) and [ExternalServiceConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/restclient/config/ExternalServiceConfiguration.java) files that were inherited from the mentioned classes and the desired changes.
