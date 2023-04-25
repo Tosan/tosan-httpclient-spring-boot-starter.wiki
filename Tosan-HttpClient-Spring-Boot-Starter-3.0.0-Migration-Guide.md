@@ -3,17 +3,17 @@ This document is meant to help you migrate your application to Tosan HttpClient 
 ## Before You Start
 
 ### Upgrade to the Latest 2.0.2 Version
-Before you start the upgrade, make sure to upgrade to the latest available 2.0.2 version. This will make sure that you are building against the most recent dependencies of that line.
+&nbsp;&nbsp;Before you start the upgrade, make sure to upgrade to the latest available 2.0.2 version. This will make sure that you are building against the most recent dependencies of that line.
 
 ### Review System Requirements
-Tosan HttpClient Spring Boot Starter 3.0 requires Spring Boot 3.0 and Spring Cloud 2022.0.1 and Java 17 or later. It also requires Spring Framework 6.0.
+&nbsp;&nbsp;Tosan HttpClient Spring Boot Starter 3.0 requires Spring Boot 3.0 and Spring Cloud 2022.0.1 and Java 17 or later. It also requires Spring Framework 6.0.
 
 ## Upgrade to Tosan HttpClient Spring Boot Starter 3.0
-Once you have reviewed the state of your project and its dependencies, upgrade to the latest maintenance release of Tosan HttpClient Spring Boot Starter 3.0.
+&nbsp;&nbsp;Once you have reviewed the state of your project and its dependencies, upgrade to the latest maintenance release of Tosan HttpClient Spring Boot Starter 3.0.
 
 ### Auto-configuration Files
-Spring Boot 2.7 [introduced](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.7-Release-Notes#changes-to-auto-configuration) a new META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports file for registering auto-configurations.
-So you must replace spring.factories with org.springframework.boot.autoconfigure.AutoConfiguration.imports in where generate your server api sdk.
+&nbsp;&nbsp;Spring Boot 2.7 [introduced](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.7-Release-Notes#changes-to-auto-configuration) a new META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports file for registering auto-configurations.<br>
+&nbsp;&nbsp;So you must replace spring.factories with org.springframework.boot.autoconfigure.AutoConfiguration.imports in where generate your server api sdk.
 > Therefore, when you use this library to build a client api, in order to enable auto-configuration related to your client, you should use the org.springframework.boot.autoconfigure.AutoConfiguration.imports file instead of the spring.factories file and fill it according to the provided release notes.
 
 &nbsp;&nbsp;&nbsp; For example, you can refer to the following file which is placed as an example in the sample project:
@@ -23,8 +23,8 @@ So you must replace spring.factories with org.springframework.boot.autoconfigure
 </a>
 
 ### AbstractFeignConfiguration class
-In order to build the client api in previous versions, there was an abstract class called [AbstractFeignConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-starter/src/main/java/com/tosan/client/http/starter/configuration/AbstractFeignConfiguration.java), which had to be defined for the configuration of the required beans.
-In the new version, there are changes in some of some methods of this class as follows:
+&nbsp;&nbsp;In order to build the client api in previous versions, there was an abstract class called [AbstractFeignConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-starter/src/main/java/com/tosan/client/http/starter/configuration/AbstractFeignConfiguration.java), which had to be defined for the configuration of the required beans.<br>
+&nbsp;&nbsp;In the new version, there are changes in some of some methods of this class as follows:
 > The return type of the apacheHttpClientFactory(..) method has been replaced with the ConfigurableApacheHttpClientFactory, previously this method returned the ApacheHttpClientFactory type.
 
 ```
@@ -60,8 +60,8 @@ public PoolingHttpClientConnectionManagerBuilder connectionManagerBuilder() {
 > Therefore, the corresponding inputs in methods apacheHttpClientFactory(..) and httpClient(..) and clientHttpRequestFactory(..) are also changed.
 
 ### AbstractHttpClientConfiguration class
-In order to produce a rest client on the restTemplate platform in previous versions, there was an abstract class called [AbstractHttpClientConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-resttemplate-starter/src/main/java/com/tosan/client/http/resttemplate/starter/configuration/AbstractHttpClientConfiguration.java), which had to be defined for the configuration of the required beans.
-The changes made in [AbstractFeignConfiguration](#abstract_feign_configuration) class have also been made in this class.
+&nbsp;&nbsp;In order to produce a rest client on the restTemplate platform in previous versions, there was an abstract class called [AbstractHttpClientConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-resttemplate-starter/src/main/java/com/tosan/client/http/resttemplate/starter/configuration/AbstractHttpClientConfiguration.java), which had to be defined for the configuration of the required beans.<br>
+&nbsp;&nbsp;The changes made in [AbstractFeignConfiguration](#abstract_feign_configuration) class have also been made in this class.
 
 **_NOTE:_**<br>
-Also, for more help, you can see [CustomServerFeignConfig](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/server/api/config/feign/CustomServerFeignConfig.java) and [ExternalServiceConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/restclient/config/ExternalServiceConfiguration.java) files that were inherited from the mentioned classes and the desired changes.
+&nbsp;&nbsp;Also, for more help, you can see [CustomServerFeignConfig](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/server/api/config/feign/CustomServerFeignConfig.java) and [ExternalServiceConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main//tosan-httpclient-spring-boot-sample/src/main/java/com/tosan/client/http/sample/restclient/config/ExternalServiceConfiguration.java) files that were inherited from the mentioned classes and the desired changes.
