@@ -21,6 +21,7 @@ For example, you can refer to the following file which is placed as an example i
 
 <a name="abstract_feign_configuration">
 </a>
+
 ### AbstractFeignConfiguration class
 In order to build the client api in previous versions, there was an abstract class called [AbstractFeignConfiguration](https://github.com/Tosan/tosan-httpclient-spring-boot-starter/blob/main/tosan-httpclient-spring-boot-starter/src/main/java/com/tosan/client/http/starter/configuration/AbstractFeignConfiguration.java), which had to be defined for the configuration of the required beans.
 In the new version, there are changes in some of some methods of this class as follows:
