@@ -1,4 +1,4 @@
-This project provides two Spring-Boot Starter that enables the additional configuration of the used Httpclients and FeignClient for produce sdk or rest template client.
+This project provides a Spring-Boot Starter that enables the additional configuration of the used Httpclients and FeignClient and help you to generate client API sdk for server in server side and deploy client jar lib for API consumers to REST API call.
 
 ## Supported Versions
 Tosan Http Client Spring Boot Starter 2.x and 3.x are the actively maintained versions.
